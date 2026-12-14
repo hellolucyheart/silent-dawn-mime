@@ -31,8 +31,12 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: 1-120 UTF-8 characters, one line, not blank.
+    # Checked here so a future edit to ENTRY fails loudly at
+    # build time instead of silently at the sealed scorer.
     assert 1 <= len(ENTRY) <= 120, len(ENTRY)
     assert "\n" not in ENTRY
+    assert ENTRY.strip() == ENTRY and ENTRY.strip()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
